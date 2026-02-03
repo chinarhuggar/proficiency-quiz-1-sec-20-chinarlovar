@@ -1,0 +1,120 @@
+---
+title: "Proficiency Quiz 1"
+subtitle: |
+  | Data Science 2 with R 
+  | STAT 301-2 Section 20
+author: "YOUR NAME"
+pagetitle: "PQ1 YOUR NAME"
+date: now
+date-format: "YYYY-MM-DD<br>HH:mm (Z)"
+
+format:
+  html:
+    theme: cosmo
+    toc: true
+    toc-depth: 4
+    toc-location: left
+    embed-resources: true
+    code-fold: true
+    link-external-newwindow: true
+
+execute:
+  warning: false
+  error: true
+
+from: markdown+emoji
+reference-location: margin
+citation-location: margin
+html-table-processing: none
+---
+
+::: {.callout-tip icon=false}
+
+## Github Repo Link
+
+To link to your github **repo**sitory, appropriately edit the example link below. Suggest verifying the link works before submitting.
+
+[https://your-github-repo-url](https://your-github-repo-url)
+
+:::
+
+## Basic Instructions
+
+- 80 minute time limit less time spent on concept section
+- Must work on it individually
+- Open notes, book, and documentation/internet
+- **Cannot** use generative AI (for example OpenAI; Google is fine)
+- **Cannot** screenshot quiz questions and perform an image search
+- Document expected to be neat and well organized
+- Expected to use tidyverse tools and follow tidyverse style guide
+- Expected to have multiple (more than 1) commits
+
+## Load packages & other objects
+
+Load all tools and objects that you will need. 
+
+```{r}
+#| label: load-pkgs-objs
+
+# loading package(s) ----
+
+
+# loading necessary objects ----
+
+```
+
+## Exercises
+
+### Exercise 1 
+
+#### A. Recreating the pipeline
+
+::: {.callout-tip icon="false"}
+## Solution
+
+We will be reviewing your GitHub repo for this part so there is no need for code. Once completed with Part A, commit with the comment "Part A completed".
+
+:::
+
+
+#### B. Add Predictions and Compute RMSE
+
+::: {.callout-tip icon="false"}
+## Solution
+
+```{r}
+
+# YOUR CODE GOES HERE
+```
+
+:::
+
+After reviewing the results, which model/workflow appears to be the best? How did you make that determination?
+
+::: {.callout-tip icon="false"}
+## Solution
+
+YOUR SOLUTION HERE
+
+:::
+
+#### C. Recreate Graphic
+
+::: {.callout-tip icon="false"}
+## Solution
+
+```{r}
+
+# YOUR CODE GOES HERE
+```
+
+:::
+
+Considering the figure provided in the instructions, what does a point **above** the dashed line indicate?
+
+::: {.callout-tip icon="false"}
+## Solution
+
+YOUR SOLUTION HERE
+
+:::

@@ -1,0 +1,18 @@
+variable|class|description
+country|categorical|Name of the country
+status|categorical|Development status of the country (Developed or Developing)
+life_expectancy|numeric|Average number of years a newborn is expected to live
+adult_mortality|numeric|Probability of dying between ages 15 and 60 per 1,000 population
+infant_deaths|integer|Number of deaths of infants under 1 year of age
+alcohol|numeric|Per-capita alcohol consumption (liters of pure alcohol, age 15+)
+percentage_expenditure|numeric|Health expenditure as a percentage of GDP per capita
+hepatitis_b|numeric|Immunization coverage for Hepatitis B among 1-year-olds (percent)
+measles|integer|Number of reported measles cases
+bmi|numeric|Average body mass index of the population (kg/m^2)
+under_five_deaths|integer|Number of deaths of children under age 5
+polio|numeric|Immunization coverage for Polio among 1-year-olds (percent)
+total_expenditure|numeric|Government health expenditure as a percentage of total government spending
+diphtheria|numeric|Immunization coverage for Diphtheria (DTP3) among 1-year-olds (percent)
+hiv_aids|numeric|Deaths per 1,000 live births due to HIV/AIDS (ages 0–4)
+income_composition_of_resources|numeric|Index of income composition of resources (range 0–1)
+schooling|numeric|Average number of years of schooling
