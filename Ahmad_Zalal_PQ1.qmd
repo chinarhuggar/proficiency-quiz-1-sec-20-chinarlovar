@@ -3,11 +3,10 @@ title: "Proficiency Quiz 1"
 subtitle: |
   | Data Science 2 with R 
   | STAT 301-2 Section 20
-author: "YOUR NAME"
-pagetitle: "PQ1 YOUR NAME"
+author: "Zalal Ahmad"
+pagetitle: "PQ1 Zalal Ahmad"
 date: now
 date-format: "YYYY-MM-DD<br>HH:mm (Z)"
-
 format:
   html:
     theme: cosmo
@@ -17,15 +16,14 @@ format:
     embed-resources: true
     code-fold: true
     link-external-newwindow: true
-
 execute:
   warning: false
   error: true
-
 from: markdown+emoji
 reference-location: margin
 citation-location: margin
 html-table-processing: none
+
 ---
 
 ::: {.callout-tip icon=false}
@@ -34,9 +32,10 @@ html-table-processing: none
 
 To link to your github **repo**sitory, appropriately edit the example link below. Suggest verifying the link works before submitting.
 
-[https://your-github-repo-url](https://your-github-repo-url)
+[Zalal Ahmad PQ 1 Github Link](https://github.com/stat301-2-2026-winter/proficiency-quiz-1-sec-20-chinarlovar)
 
 :::
+
 
 ## Basic Instructions
 
@@ -55,11 +54,17 @@ Load all tools and objects that you will need.
 
 ```{r}
 #| label: load-pkgs-objs
-
 # loading package(s) ----
 
-
+library(tidyverse)
+library(tidymodels)
+tidymodels_conflicts()
 # loading necessary objects ----
+
+load("results/initial_setup.rda")
+load("results/models/ridge_fit.rda")
+load("results/models/rf_fit.rda")
+load("results/evaluation_results.rda")
 
 ```
 
@@ -70,21 +75,41 @@ Load all tools and objects that you will need.
 #### A. Recreating the pipeline
 
 ::: {.callout-tip icon="false"}
+
 ## Solution
 
 We will be reviewing your GitHub repo for this part so there is no need for code. Once completed with Part A, commit with the comment "Part A completed".
 
 :::
 
-
 #### B. Add Predictions and Compute RMSE
 
 ::: {.callout-tip icon="false"}
+
 ## Solution
 
 ```{r}
 
-# YOUR CODE GOES HERE
+# ridge predictions
+ridge_predictions <- predict(ridge_fit, new_data = life_exp_testing_data) |>
+  bind_cols(life_exp_testing_data |> select(life_expectancy))
+
+# rf predictions
+rf_predictions <- predict(rf_fit, new_data = life_exp_testing_data) |>
+  bind_cols(life_exp_testing_data |> select(life_expectancy)) 
+
+# calc RMSE for Ridge Regression
+ridge_rmse <- ridge_predictions |>
+  rmse(truth = life_expectancy, estimate = .pred)
+
+# calc RMSE for Random Forest
+rf_rmse <- rf_predictions |>
+  rmse(truth = life_expectancy, estimate = .pred)
+
+# RMSE results
+ridge_rmse
+rf_rmse
+
 ```
 
 :::
@@ -92,20 +117,31 @@ We will be reviewing your GitHub repo for this part so there is no need for code
 After reviewing the results, which model/workflow appears to be the best? How did you make that determination?
 
 ::: {.callout-tip icon="false"}
+
 ## Solution
 
-YOUR SOLUTION HERE
+The Random Forest model appears to be the best. I made this determination by comparing the RMSE values for both models on the testing data. The Random Forest model has an RMSE of 2.1577, while the Ridge Regression model has an RMSE of 3.2573. Since RMSE measures prediction error where lower is better, the Random Forest model performs better with about 1.1 years less error in predicting life expectancy.
 
 :::
 
 #### C. Recreate Graphic
 
 ::: {.callout-tip icon="false"}
+
 ## Solution
 
 ```{r}
 
-# YOUR CODE GOES HERE
+ggplot(rf_predictions, aes(x = life_expectancy, y = .pred)) +
+  geom_point(alpha = 0.5) +
+  geom_abline(intercept = 0, slope = 1, linetype = "dashed") +
+  coord_fixed(ratio = 1) +
+  labs(
+    x = "Actual life expectancy",
+    y = "Predicted life expectancy"
+  ) +
+  theme_minimal()
+
 ```
 
 :::
@@ -113,8 +149,10 @@ YOUR SOLUTION HERE
 Considering the figure provided in the instructions, what does a point **above** the dashed line indicate?
 
 ::: {.callout-tip icon="false"}
+
 ## Solution
 
-YOUR SOLUTION HERE
+A point above the dashed line indicates that the model overpredicted the life expectancy for that observation. Basically, the predicted life expectancy is higher than the actual life expectancy. The dashed line represents perfect predictions where predicted equals actual, so points above this line have predicted values greater than their true values.
 
 :::
+
